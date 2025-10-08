@@ -1,0 +1,1 @@
+# Site Check-in MCP Server

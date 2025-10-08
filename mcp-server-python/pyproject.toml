@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "site-checkin-mcp"
+version = "0.1.1"
+description = "Site Check-in MCP Server"
+dependencies = [
+    "mcp>=1.0.0",
+    "mysql-connector-python>=8.0.0",
+    "pytz>=2023.3"
+]
+
+[project.scripts]
+site-checkin-mcp = "site_checkin_mcp.server:main"

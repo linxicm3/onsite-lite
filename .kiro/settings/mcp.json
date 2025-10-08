@@ -1,0 +1,29 @@
+{
+  "_comment": "Updated with contractor_checkin and checkout tools",
+  "mcpServers": {
+    "site-checkin": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "site_checkin_mcp.server"
+      ],
+      "cwd": "/Users/linxi.song/Projects/onsite-lite/site-checkin/mcp-server-python/src",
+      "env": {
+        "DB_HOST": "127.0.0.1",
+        "DB_PORT": "33060",
+        "DB_NAME": "site_checkin_dev",
+        "DB_USER": "root",
+        "DB_PASSWORD": "temp123!"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "test_connection",
+        "get_contractor_by_phone",
+        "contractor_login",
+        "get_sites",
+        "contractor_checkin"
+      ],
+      "disabledTools": []
+    }
+  }
+}

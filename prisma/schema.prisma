@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = "mysql://root:temp123!@127.0.0.1:33060/site_checkin_dev"
+}
+
+model Site {
+  id          String @id @default(cuid())
+  name        String
+  address     String
+  managerName String
+  managerPhone String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  
+  checkins    Checkin[]
+  
+  @@map("sites")
+}
+
+model Contractor {
+  id        String @id @default(cuid())
+  phone     String @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  
+  checkins  Checkin[]
+  
+  @@map("contractors")
+}
+
+model Checkin {
+  id                   String    @id @default(cuid())
+  contractorId         String
+  siteId               String
+  checkinTime          DateTime  @default(now())
+  expectedCheckoutTime DateTime?
+  actualCheckoutTime   DateTime?
+  reason               String?   // reason for the visit
+  status               String    @default("checked_in") // checked_in, checked_out
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @default(now()) @updatedAt
+  
+  contractor           Contractor @relation(fields: [contractorId], references: [id])
+  site                 Site       @relation(fields: [siteId], references: [id])
+  
+  @@map("checkins")
+}
+
+model Admin {
+  id       String @id @default(cuid())
+  username String @unique
+  password String
+  name     String
+  
+  @@map("admins")
+}
