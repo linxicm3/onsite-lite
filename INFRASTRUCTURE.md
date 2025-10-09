@@ -230,17 +230,27 @@ Flow Steps:
 ## Environment Variables
 
 ```bash
-# Database
+# Database Configuration
 DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=password
 DB_NAME=site_checkin
 
-# AI Model
+# External Services
+OLLAMA_URL=http://localhost:11434
+MCP_SERVER_URL=http://localhost:8081
+
+# Application URLs
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+NEXTAUTH_URL=http://localhost:3000
+
+# AI Model Configuration
 OLLAMA_MODEL=qwen3:8b
 
-# Application
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-MCP_SERVER_URL=http://localhost:8081
+# Authentication & Security
+NEXTAUTH_SECRET=your-secret-key-here
+JWT_SECRET=your-jwt-secret-here
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=admin123
 ```

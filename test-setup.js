@@ -70,8 +70,8 @@ async function main() {
   console.log('🔍 Testing Site Check-in Chat Setup...\n');
 
   const tests = [
-    { url: 'http://localhost:3000', name: 'Next.js App' },
-    { url: 'http://localhost:8081/health', name: 'MCP HTTP Server' },
+    { url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000', name: 'Next.js App' },
+    { url: (process.env.MCP_SERVER_URL || 'http://localhost:8081') + '/health', name: 'MCP HTTP Server' },
   ];
 
   let allGood = true;
@@ -91,7 +91,8 @@ async function main() {
   
   if (allGood) {
     console.log('🎉 All services are running! You can now use the chat interface at:');
-    console.log('   http://localhost:3000/chat');
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    console.log(`   ${baseUrl}/chat`);
   } else {
     console.log('⚠️  Some services are not running. Please check:');
     console.log('   1. Start Ollama: ollama serve');

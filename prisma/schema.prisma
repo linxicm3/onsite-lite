@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "mysql"
-  url      = "mysql://root:temp123!@127.0.0.1:33060/site_checkin_dev"
+  url      = env("DATABASE_URL")
 }
 
 model Site {

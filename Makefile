@@ -38,10 +38,12 @@ install:
 # Check if Ollama is running and model is available
 check-ollama:
 	@echo "🔍 Checking Ollama and model $(MODEL)..."
-	@curl -s http://localhost:11434/api/tags > /dev/null || (echo "❌ Ollama is not running. Please start it with: ollama serve" && exit 1)
+	@OLLAMA_URL=$${OLLAMA_URL:-http://localhost:11434}; \
+	curl -s $$OLLAMA_URL/api/tags > /dev/null || (echo "❌ Ollama is not running at $$OLLAMA_URL. Please start it with: ollama serve" && exit 1)
 	@echo "✅ Ollama is running"
 	@echo "🔍 Checking if model $(MODEL) is available..."
-	@curl -s http://localhost:11434/api/tags | grep -q "$(MODEL)" || (echo "⚠️  Model $(MODEL) not found. Available models:" && curl -s http://localhost:11434/api/tags | jq -r '.models[].name' 2>/dev/null || echo "Could not list models" && echo "To pull the model: ollama pull $(MODEL)" && exit 1)
+	@OLLAMA_URL=$${OLLAMA_URL:-http://localhost:11434}; \
+	curl -s $$OLLAMA_URL/api/tags | grep -q "$(MODEL)" || (echo "⚠️  Model $(MODEL) not found. Available models:" && curl -s $$OLLAMA_URL/api/tags | jq -r '.models[].name' 2>/dev/null || echo "Could not list models" && echo "To pull the model: ollama pull $(MODEL)" && exit 1)
 	@echo "✅ Model $(MODEL) is available"
 
 # Start MCP server
@@ -56,8 +58,9 @@ mcp-server:
 		echo $$! > ../mcp-server.pid && \
 		echo "🔧 MCP server starting... (PID: $$(cat ../mcp-server.pid))"; \
 		sleep 3; \
-		if curl -s http://localhost:8081/health > /dev/null 2>&1; then \
-			echo "✅ MCP HTTP Server is ready on port 8081"; \
+		MCP_URL=$${MCP_SERVER_URL:-http://localhost:8081}; \
+		if curl -s $$MCP_URL/health > /dev/null 2>&1; then \
+			echo "✅ MCP HTTP Server is ready at $$MCP_URL"; \
 		else \
 			echo "❌ MCP server failed to start. Check mcp-server.log"; \
 		fi \
@@ -74,8 +77,9 @@ nextjs:
 		echo $$! > nextjs.pid && \
 		echo "🌐 Next.js starting with model $(MODEL)... (PID: $$(cat nextjs.pid))"; \
 		sleep 5; \
-		if curl -s http://localhost:3000 > /dev/null 2>&1; then \
-			echo "✅ Next.js is ready on port 3000 with model $(MODEL)"; \
+		NEXT_URL=$${NEXT_PUBLIC_BASE_URL:-http://localhost:3000}; \
+		if curl -s $$NEXT_URL > /dev/null 2>&1; then \
+			echo "✅ Next.js is ready at $$NEXT_URL with model $(MODEL)"; \
 		else \
 			echo "❌ Next.js failed to start. Check nextjs.log"; \
 		fi \
@@ -155,20 +159,23 @@ logs:
 status:
 	@echo "📊 Service Status"
 	@echo "=================="
-	@echo -n "Ollama (11434): "
-	@if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then \
+	@OLLAMA_URL=$${OLLAMA_URL:-http://localhost:11434}; \
+	echo -n "Ollama ($$OLLAMA_URL): "; \
+	if curl -s $$OLLAMA_URL/api/tags > /dev/null 2>&1; then \
 		echo "✅ Running"; \
 	else \
 		echo "❌ Not running"; \
 	fi
-	@echo -n "MCP Server (8081): "
-	@if curl -s http://localhost:8081/health > /dev/null 2>&1; then \
+	@MCP_URL=$${MCP_SERVER_URL:-http://localhost:8081}; \
+	echo -n "MCP Server ($$MCP_URL): "; \
+	if curl -s $$MCP_URL/health > /dev/null 2>&1; then \
 		echo "✅ Running"; \
 	else \
 		echo "❌ Not running"; \
 	fi
-	@echo -n "Next.js (3000): "
-	@if curl -s http://localhost:3000 > /dev/null 2>&1; then \
+	@NEXT_URL=$${NEXT_PUBLIC_BASE_URL:-http://localhost:3000}; \
+	echo -n "Next.js ($$NEXT_URL): "; \
+	if curl -s $$NEXT_URL > /dev/null 2>&1; then \
 		echo "✅ Running"; \
 	else \
 		echo "❌ Not running"; \
@@ -187,9 +194,10 @@ status:
 models:
 	@echo "🤖 Available Ollama Models"
 	@echo "=========================="
-	@if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then \
-		curl -s http://localhost:11434/api/tags | jq -r '.models[] | "  \(.name) (\(.size/1024/1024/1024 | floor)GB)"' 2>/dev/null || \
-		curl -s http://localhost:11434/api/tags | grep -o '"name":"[^"]*"' | sed 's/"name":"//g' | sed 's/"//g' | sed 's/^/  /'; \
+	@OLLAMA_URL=$${OLLAMA_URL:-http://localhost:11434}; \
+	if curl -s $$OLLAMA_URL/api/tags > /dev/null 2>&1; then \
+		curl -s $$OLLAMA_URL/api/tags | jq -r '.models[] | "  \(.name) (\(.size/1024/1024/1024 | floor)GB)"' 2>/dev/null || \
+		curl -s $$OLLAMA_URL/api/tags | grep -o '"name":"[^"]*"' | sed 's/"name":"//g' | sed 's/"//g' | sed 's/^/  /'; \
 	else \
 		echo "❌ Ollama is not running. Start it with: ollama serve"; \
 	fi

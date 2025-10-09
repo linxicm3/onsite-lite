@@ -9,7 +9,7 @@ class MCPClient {
   private fallbackToDatabase: boolean;
 
   constructor() {
-    // Default to localhost:8081 where the MCP HTTP server runs
+    // Use environment variable for MCP server URL
     this.mcpServerUrl = process.env.MCP_SERVER_URL || 'http://localhost:8081';
     this.fallbackToDatabase = true;
   }

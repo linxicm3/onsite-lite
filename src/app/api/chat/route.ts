@@ -133,7 +133,8 @@ async function callOllama(messages: any[], modelName?: string, showThinking: boo
     const actualModel = modelName || getOllamaModel();
     console.log(`Calling Ollama with model: ${actualModel}`);
 
-    const response = await fetch('http://localhost:11434/api/chat', {
+    const ollamaUrl = process.env.OLLAMA_URL || 'http://localhost:11434';
+    const response = await fetch(`${ollamaUrl}/api/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
