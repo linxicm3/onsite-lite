@@ -96,15 +96,24 @@ NODE_ENV="development"  # Environment mode (development/production)
 
 ## 🔄 **Automatic Configuration**
 
-The system automatically constructs the `DATABASE_URL` from individual variables:
+The system automatically constructs database connection URLs from individual variables:
 ```bash
-DATABASE_URL="mysql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
+# Generated at runtime:
+mysql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}
 ```
+
+**No `DATABASE_URL` environment variable needed!** The connection string is built dynamically from:
+- `DB_HOST` - Database server hostname
+- `DB_PORT` - Database server port  
+- `DB_NAME` - Database name
+- `DB_USER` - Database username
+- `DB_PASSWORD` - Database password
 
 This approach provides:
 - **Better security** - Individual variables instead of full connection string
 - **Easier deployment** - Platform-specific variable management
 - **Development flexibility** - Easy switching between environments
+- **No connection string exposure** - Credentials never stored as complete URLs
 
 ## 🧪 **Testing Configuration**
 

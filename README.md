@@ -240,7 +240,7 @@ The application can be deployed to any platform that supports Next.js:
 For production deployment:
 1. Set up a production MySQL database
 2. Configure environment variables in your hosting platform
-3. Update `DATABASE_URL` with production database credentials
+3. Configure individual database environment variables (`DB_HOST`, `DB_USER`, etc.)
 4. Set secure values for `JWT_SECRET`, `NEXTAUTH_SECRET`
 5. Implement proper password hashing for admin accounts
 6. Add rate limiting and security headers

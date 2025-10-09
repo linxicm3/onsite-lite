@@ -33,6 +33,8 @@ install:
 	cd mcp-server-python && python3 -m venv venv
 	cd mcp-server-python && . venv/bin/activate && pip install --upgrade pip
 	cd mcp-server-python && . venv/bin/activate && pip install -e .
+	@echo "🗄️ Setting up database..."
+	@./scripts/db-env.sh npm run db:setup
 	@echo "✅ Installation complete!"
 
 # Check if Ollama is running and model is available
