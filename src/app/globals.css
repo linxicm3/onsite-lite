@@ -24,3 +24,47 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Fix Next.js error overlay z-index to not cover chat input */
+#__next-build-watcher,
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+[data-nextjs-dialog],
+[data-nextjs-error-overlay],
+.__next-dev-overlay-left,
+.__next-dev-overlay-right,
+[data-nextjs-dialog-content] {
+  z-index: 999 !important;
+}
+
+/* Move devtools indicator to top-right corner */
+#devtools-indicator {
+  position: fixed !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 999 !important;
+  transform: none !important;
+}
+
+/* Ensure chat input stays above Next.js overlays */
+.chat-input-container {
+  z-index: 1000 !important;
+  position: relative;
+}
+
+/* Force chat input to stay on top */
+.chat-input-container input,
+.chat-input-container button {
+  position: relative;
+  z-index: 1001 !important;
+}
+
+/* Hide Next.js development overlays when they interfere */
+@media (max-width: 768px) {
+  #__next-build-watcher,
+  [data-nextjs-dialog-overlay] {
+    display: none !important;
+  }
+}

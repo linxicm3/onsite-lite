@@ -120,8 +120,10 @@ async def get_timezone_info():
     return await call_mcp_tool("get_timezone_info", ToolRequest())
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 8080))
+    port = int(os.getenv("PORT", 8081))
     host = os.getenv("HOST", "0.0.0.0")
+    
+    print(f"Starting MCP HTTP Server on {host}:{port}")
     
     uvicorn.run(
         app, 

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Phone, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import Navigation from '@/components/Navigation';
 import { isValidPhone } from '@/lib/utils';
 
 export default function ContractorLogin() {

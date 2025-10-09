@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Users, Shield } from "lucide-react";
+import { Building2, Users, Shield, MessageSquare } from "lucide-react";
 
 export default function Home() {
   return (
@@ -17,6 +17,14 @@ export default function Home() {
         
         <div className="space-y-4">
           <Link
+            href="/chat"
+            className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors"
+          >
+            <MessageSquare className="mr-2 h-5 w-5" />
+            AI Assistant Chat
+          </Link>
+          
+          <Link
             href="/contractor"
             className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
           >
@@ -31,6 +39,12 @@ export default function Home() {
             <Shield className="mr-2 h-5 w-5" />
             Admin Portal
           </Link>
+        </div>
+        
+        <div className="text-center">
+          <p className="text-xs text-gray-500">
+            Try the new AI Assistant for natural language site management!
+          </p>
         </div>
       </div>
     </div>
